@@ -1,0 +1,786 @@
+/* =========================================
+   MEMORY GALLERY
+========================================= */
+.memory-gallery-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1800;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 55px 25px 40px;
+    background: rgba(5, 12, 24, 0.96);
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+}
+
+.memory-gallery-overlay[hidden] {
+    display: none !important;
+}
+
+.memory-gallery-panel {
+    position: relative;
+    width: min(100%, 1050px);
+    margin: auto;
+    padding: 35px;
+    background: #142238;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    color: #f4f0e8;
+
+    animation: galleryAppear 0.4s ease;
+}
+
+@keyframes galleryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.memory-gallery-header {
+    position: relative;
+    padding: 10px 45px 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 28px;
+}
+
+.memory-gallery-label {
+    margin: 0 0 12px;
+    color: #a9bfd8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.memory-gallery-title {
+    margin: 0;
+    color: #f7f1e6;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.memory-gallery-subtitle {
+    margin: 10px 0 0;
+    color: #aebdd0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* CLOSE BUTTON */
+
+.memory-gallery-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: #f4f0e8;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.memory-gallery-close:hover {
+    background: #e8d9bd;
+    color: #142238;
+}
+
+/* PHOTO GRID */
+
+.memory-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px 20px;
+}
+
+/* PHOTO CARD */
+
+
+.memory-photo-button {
+    display: block;
+    width: 100%;
+    padding: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    background: #eae5da;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.memory-photo-button:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.memory-photo-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #c9c4b9;
+}
+
+.memory-photo-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    /* 5.5.3 — IMAGE HOVER TRANSITION */
+    transform-origin: center;
+    transition: transform 0.4s ease;
+}
+
+/* =========================================
+   5.5.3 — MEMORY PHOTO ZOOM
+========================================= */
+
+.memory-photo-button:hover .memory-photo-image {
+    transform: scale(1.06);
+}
+
+/* PHOTO FALLBACK */
+
+.memory-photo-fallback {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 12px;
+
+    background: #263a52;
+    color: #f4f0e8;
+
+    text-align: center;
+}
+
+.memory-photo-fallback[hidden] {
+    display: none !important;
+}
+
+.memory-photo-fallback-number {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.memory-photo-fallback-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.memory-photo-fallback-detail {
+    color: #b9c8d9;
+    font-size: 9px;
+}
+
+/* PHOTO INFORMATION */
+
+
+/* =========================================
+   PHOTO INFORMATION — EDITORIAL CARD
+========================================= */
+
+.memory-photo-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.memory-photo-info {
+    padding: 12px 3px 5px;
+}
+
+/* Nomor memory dan tanggal dalam satu baris */
+.memory-photo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-bottom: 9px;
+}
+
+.memory-photo-number {
+    margin: 0;
+
+    color: #a9bfd8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.memory-photo-date {
+    margin: 0;
+
+    color: #91a4ba;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* Caption menjadi fokus utama */
+.memory-photo-caption {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+
+    overflow: hidden;
+
+    min-height: 4.8em;
+    margin: 0;
+
+    color: #f4f0e8;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   MEMORY LIGHTBOX
+========================================= */
+
+.memory-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+
+    background: rgba(0, 0, 0, 0.91);
+    backdrop-filter: blur(8px);
+}
+
+.memory-lightbox[hidden] {
+    display: none !important;
+}
+
+.memory-lightbox-content {
+    position: relative;
+
+    width: min(100%, 850px);
+    max-height: calc(100dvh - 70px);
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #526780 transparent;
+
+    animation: lightboxAppear 0.3s ease;
+}
+
+@keyframes lightboxAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* LIGHTBOX IMAGE */
+
+.memory-lightbox-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    height: min(65vh, 620px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #101b2b;
+}
+
+.memory-lightbox-image {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+.memory-lightbox-fallback {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    background: #263a52;
+    color: #f4f0e8;
+
+    text-align: center;
+}
+
+.memory-lightbox-fallback[hidden] {
+    display: none !important;
+}
+
+/* LIGHTBOX INFORMATION */
+
+
+/* =========================================
+   LIGHTBOX INFORMATION — PHOTO DETAIL
+========================================= */
+
+.memory-lightbox-info {
+    width: min(100%, 680px);
+
+    padding: 22px 24px 12px;
+
+    color: #f4f0e8;
+    text-align: left;
+}
+
+/* Nomor memory dan tanggal */
+.memory-lightbox-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.memory-lightbox-number {
+    margin: 0;
+
+    color: #a9bfd8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.memory-lightbox-date {
+    margin: 0;
+
+    color: #b9c8d9;
+    font-size: 12px;
+}
+
+/* Caption lengkap */
+.memory-lightbox-caption {
+    margin: 0;
+
+    color: #f4f0e8;
+
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2vw, 21px);
+    font-weight: 400;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* LIGHTBOX CONTROLS */
+
+.memory-lightbox-close {
+    position: absolute;
+    top: -42px;
+    right: 0;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+
+    background: transparent;
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+.memory-lightbox-close:hover {
+    background: white;
+    color: #142238;
+}
+
+.memory-lightbox-navigation {
+    position: absolute;
+
+    top: 50%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 0 12px;
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.memory-lightbox-nav {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition: 0.2s ease;
+}
+
+.memory-lightbox-nav:hover:not(:disabled) {
+    background: white;
+    color: #142238;
+}
+
+.memory-lightbox-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+    .memory-gallery-overlay {
+        padding: 65px 12px 25px;
+    }
+
+    .memory-gallery-panel {
+        padding: 23px 16px;
+    }
+
+    .memory-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 23px 13px;
+    }
+
+    .memory-gallery-header {
+        margin-bottom: 22px;
+    }
+
+    .memory-photo-title {
+        font-size: 14px;
+    }
+
+    .memory-lightbox {
+        padding: 45px 12px 20px;
+    }
+
+    .memory-lightbox-image-wrapper {
+        height: 55vh;
+    }
+
+    .memory-lightbox-info {
+        padding: 17px 15px 10px;
+    }
+
+    .memory-lightbox-meta {
+        gap: 7px;
+        padding-bottom: 11px;
+        margin-bottom: 12px;
+    }
+
+    .memory-lightbox-caption {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .memory-photo-caption {
+        font-size: 12px;
+        min-height: 4.8em;
+    }
+
+    .memory-lightbox-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+
+    .memory-lightbox-navigation {
+        padding: 0 5px;
+    }
+
+    .memory-lightbox-content {
+        max-height: calc(100dvh - 65px);
+    }
+
+    .memory-lightbox-image-wrapper {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .memory-gallery-panel {
+        padding: 18px 12px;
+    }
+
+    .memory-gallery-grid {
+        gap: 20px 10px;
+    }
+
+    .memory-photo-number {
+        font-size: 8px;
+    }
+
+    .memory-photo-title {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   5.8.1 — MEMORY GALLERY ANIMATIONS
+========================================= */
+
+/* PHOTO STAGGER ANIMATION */
+
+@keyframes memoryPhotoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.975);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Animasi panel setiap kali galeri dibuka */
+
+@keyframes memoryGalleryPanelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.memory-gallery-overlay.is-opening .memory-gallery-panel {
+    animation:
+        memoryGalleryPanelEnter
+        0.5s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+/* Foto muncul satu per satu */
+
+.memory-gallery-overlay.is-opening .memory-photo-card {
+    opacity: 0;
+
+    animation:
+        memoryPhotoEnter
+        0.55s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+
+    animation-delay: var(--memory-photo-delay, 0ms);
+}
+
+/* =========================================
+   PHOTO CARD INTERACTION
+========================================= */
+
+/* Feedback saat foto ditekan */
+
+.memory-photo-button {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.3s ease;
+}
+
+.memory-photo-button:active {
+    transform: scale(0.985);
+}
+
+/* Keyboard focus */
+
+.memory-photo-button:focus-visible {
+    outline: 3px solid #a8d8f0;
+    outline-offset: 5px;
+}
+
+/* =========================================
+   LIGHTBOX OPENING
+========================================= */
+
+@keyframes memoryLightboxEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.975);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.memory-lightbox.is-opening .memory-lightbox-content {
+    animation:
+        memoryLightboxEnter
+        0.4s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+/* =========================================
+   LIGHTBOX PHOTO TRANSITION
+========================================= */
+
+.memory-lightbox-content {
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.memory-lightbox-content.is-changing {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+}
+
+/* =========================================
+   LIGHTBOX METADATA REVEAL
+========================================= */
+
+@keyframes memoryMetadataEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.memory-lightbox.is-opening .memory-lightbox-info {
+    animation:
+        memoryMetadataEnter
+        0.55s
+        ease
+        0.12s
+        both;
+}
+
+/* =========================================
+   LIGHTBOX BUTTON INTERACTION
+========================================= */
+
+.memory-lightbox-close,
+.memory-lightbox-nav {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease;
+}
+
+.memory-lightbox-nav:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.memory-lightbox-close:active {
+    transform: scale(0.92);
+}
+
+.memory-lightbox-close:focus-visible,
+.memory-lightbox-nav:focus-visible {
+    outline: 3px solid #a8d8f0;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .memory-gallery-overlay.is-opening .memory-gallery-panel,
+    .memory-gallery-overlay.is-opening .memory-photo-card,
+    .memory-lightbox.is-opening .memory-lightbox-content,
+    .memory-lightbox.is-opening .memory-lightbox-info {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+
+    .memory-photo-button,
+    .memory-lightbox-close,
+    .memory-lightbox-nav {
+        transition: none !important;
+    }
+
+    .memory-photo-button:active,
+    .memory-lightbox-close:active,
+    .memory-lightbox-nav:active:not(:disabled) {
+        transform: none;
+    }
+}

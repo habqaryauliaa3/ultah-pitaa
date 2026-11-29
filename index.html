@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101923">
+    <meta name="description" content="THE CASE FILE: DESVITA — Personal Archive">
+    <title>THE CASE FILE: DESVITA</title>
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png?v=3">
+
+    <!-- CSS: DESIGN TOKENS -->
+    <link rel="stylesheet" href="./css/variables.css">
+
+    <!-- CSS: GENERAL STYLE -->
+    <link rel="stylesheet" href="./css/base.css">
+
+    <!-- CSS: LOGIN PAGE -->
+    <link rel="stylesheet" href="./css/login.css">
+
+    <!-- CSS: OTHER WEBSITE SECTIONS -->
+    <link rel="stylesheet" href="./css/board.css">
+    <link rel="stylesheet" href="./css/documents.css">
+    <link rel="stylesheet" href="./css/book.css">
+    <link rel="stylesheet" href="./css/gallery.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/things-to-share.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <main id="login-screen" class="login-page">
+
+        <div class="login-background"></div>
+
+        <section class="login-container">
+
+            <!-- TOP LABEL -->
+            <div class="terminal-top">
+                <span class="terminal-dot"></span>
+                <span>SECURE CONNECTION</span>
+                <span class="terminal-status">ENCRYPTED</span>
+            </div>
+
+            <!-- MAIN TITLE -->
+            <header class="login-header">
+
+                <div class="file-icon" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <p class="eyebrow">CONFIDENTIAL ARCHIVE</p>
+
+                <h1>
+                    THE CASE FILE
+                    <span>DESVITA</span>
+                </h1>
+
+                <p class="archive-number">
+                    PERSONAL ARCHIVE • FILE NO. 011210
+                </p>
+
+            </header>
+
+            <div class="terminal-divider"></div>
+
+            <!-- ACCESS FORM -->
+            <form id="access-form" class="access-form">
+
+                <div class="verification-heading">
+                    <span class="verification-icon">◈</span>
+                    <h2>IDENTITY VERIFICATION</h2>
+                </div>
+
+                <p class="verification-description">
+                    Enter the six-digit access code to continue.
+                </p>
+
+                <label for="access-code" class="input-label">
+                    ACCESS CODE
+                </label>
+
+                <input
+                    type="text"
+                    id="access-code"
+                    class="access-input"
+                    name="access-code"
+                    placeholder="DDMMYY"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    aria-describedby="access-message"
+                    required
+                >
+
+                <p
+                    id="access-message"
+                    class="access-message"
+                    aria-live="polite"
+                >
+                    Awaiting authorization...
+                </p>
+
+                <button type="submit" class="access-button">
+                    <span>ACCESS FILE</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+            <!-- FOOTER -->
+            <footer class="login-footer">
+                <span class="footer-line"></span>
+                <p>AUTHORIZED ACCESS ONLY</p>
+                <span class="footer-line"></span>
+            </footer>
+
+            <p class="system-version">
+                ARCHIVE SYSTEM <span>•</span> VERSION 1.0
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ===================================
+        INVESTIGATION BOARD
+    =================================== -->
+
+    <section id="board-screen" class="board-screen" hidden>
+
+        <!-- FLOATING HEARTS DECORATION -->
+        <div
+            id="floating-hearts"
+            class="floating-hearts"
+            aria-hidden="true"
+        ></div>
+
+        <header class="board-header">
+            <div>
+                <p class="board-classification">CONFIDENTIAL // PERSONAL FILE</p>
+                <h1>THE CASE FILE: DESVITA</h1>
+                <p class="board-subtitle">
+                    Every little detail has a story.
+                </p>
+            </div>
+
+            <div class="board-stamp">
+                CASE NO. 011210
+                <span>AUTHORIZED ACCESS</span>
+            </div>
+
+        </header>
+
+        <div class="board-toolbar">
+            <span>INVESTIGATION BOARD</span>
+            <span>10 FILES FOUND</span>
+        </div>
+
+        <main class="board-canvas">
+
+            <!-- RED INVESTIGATION CONNECTIONS -->
+            <svg
+                class="board-connections"
+                viewBox="0 0 1000 1000"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                >
+                <!-- Birthday - Photo 01 - Memory 02 -->
+                <path d="M125 100 H375 H875" />
+
+                <!-- Birthday - The Beginning -->
+                <path d="M125 100 V300" />
+
+                <!-- The Beginning - A Little Note -->
+                <path d="M125 300 H625" />
+
+                <!-- Photo 01 - A Little Note -->
+                <path d="M375 100 V300 H625" />
+
+                <!-- Memory 02 - A Little Note -->
+                <path d="M875 100 V300 H625" />
+
+                <!-- Photo 02 - My Notes -->
+                <path d="M125 500 H625" />
+
+                <!-- Wishes - Things I Remember -->
+                <path d="M125 700 H625" />
+
+                <!-- Things I Remember - The Final Note -->
+                <path d="M616 700 V900" />
+
+                <!-- PHOTO 01 TO THE FINAL NOTE -->
+                <path d="M375 180 V900 H600" />
+
+
+                <!-- WISHES TO PHOTO 02 -->
+                <path d="M153 700 V500" />
+
+                <!-- A LITTLE NOTE TO MY NOTES -->
+                <path d="M620 300 V500" />
+
+                <!-- MEMORY 02 TO FILE 09 -->
+                <path d="M875 100 V500" />
+
+                <!-- MY NOTES TO FILE 09 -->
+                <path d="M625 500 H875" />
+
+                <!-- THE FINAL NOTE TO FILE 09 -->
+                <path d="M625 900 H875 V500" />
+            </svg>
+
+            <!-- BIRTHDAY -->
+            <button class="case-node node-birthday"
+                data-file="Birthday">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 01</span>
+                <strong>Birthday</strong>
+                <span class="node-description">A special day</span>
+            </button>
+
+            <!-- PHOTO 01 -->
+            <button class="case-node photo-node node-photo-01"
+                data-photo="photo-101.png"
+                data-caption="PHOTO 01">
+                <span class="node-pin"></span>
+                <img src="./assets/images/photo-101.png"
+                    alt="Photo 01">
+                <strong>PHOTO 01</strong>
+            </button>
+
+            <!-- MEMORY 02 -->
+            <button class="case-node node-memory" data-gallery="Memory 02">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 08</span>
+                <strong>Memory 02</strong>
+                <span class="node-description">Collected moments</span>
+            </button>
+
+            <!-- THE BEGINNING -->
+            <button class="case-node node-beginning"
+                data-file="The Beginning">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 02</span>
+                <strong>The Beginning</strong>
+                <span class="node-description">A story of two people</span>
+            </button>
+
+            <!-- A LITTLE NOTE -->
+            <button class="case-node node-little-note"
+                data-file="A Little Note">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 03</span>
+                <strong>A Little Note</strong>
+                <span class="node-description">A person beyond photographs</span>
+            </button>
+
+            <!-- PHOTO 02 -->
+            <button class="case-node photo-node node-photo-02"
+                data-photo="photo-102.png"
+                data-caption="PHOTO 02">
+                <span class="node-pin"></span>
+                <img src="./assets/images/photo-102.png"
+                    alt="Photo 02">
+                <strong>PHOTO 02</strong>
+            </button>
+
+            <!-- MY NOTES -->
+            <button class="case-node node-my-notes" data-book="My Notes">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 05</span>
+                <strong>MY NOTES</strong>
+                <span class="node-description">A letter from me</span>
+            </button>
+
+
+            <!-- FILE 09: THINGS TO SHARE -->
+            <button
+                class="case-node node-share09"
+                data-share="things-to-share"
+                type="button"
+            >
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 09</span>
+                <strong>Things to Share</strong>
+                <span class="node-description">
+                    A few little things I thought you'd enjoy
+                </span>
+            </button>
+
+            <!-- WISHES -->
+            <button class="case-node node-wishes"
+                data-file="Wishes">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 04</span>
+                <strong>Wishes</strong>
+                <span class="node-description">Wishes & prayers</span>
+            </button>
+
+            <!-- THINGS I REMEMBER -->
+            <button class="case-node node-things"
+                data-file="Things I Remember">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 06</span>
+                <strong>Things I Remember</strong>
+                <span class="node-description">Small details, lasting memories</span>
+            </button>
+
+            <!-- THE FINAL NOTE -->
+            <button class="case-node node-final" data-book="The Final Note">
+                <span class="node-pin"></span>
+                <span class="node-number">FILE 07</span>
+                <strong>THE FINAL NOTE</strong>
+                <span class="node-description">One last document</span>
+            </button>
+
+        </main>
+
+        <footer class="board-footer">
+            <span>DESVITA CASE FILE</span>
+            <span>END OF BOARD INDEX</span>
+        </footer>
+        
+        <button
+            id="reset-case-button"
+            class="reset-case-button"
+            type="button"
+            >
+            <span class="reset-icon">↺</span>
+            RESET CASE FILE
+        </button>
+    </section>
+ 
+    <!-- THINGS TO SHARE OVERLAY -->
+    <div
+        id="things-to-share-overlay"
+        class="things-to-share-overlay"
+        aria-hidden="true"
+        hidden
+    >
+        <section
+            class="things-to-share-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="things-to-share-title"
+        >
+            <button
+                id="things-to-share-close"
+                class="things-to-share-close"
+                type="button"
+                aria-label="Close Things to Share"
+            >
+                &times;
+            </button>
+
+            <div class="things-to-share-document">
+
+                <header class="things-to-share-header">
+                    <p class="things-to-share-label">
+                        PERSONAL COLLECTION
+                    </p>
+
+                    <h2 id="things-to-share-title">
+                        Little Things Worth Sharing
+                    </h2>
+
+                    <div class="things-to-share-divider"></div>
+
+                    <div class="things-to-share-intro">
+                        <p>
+                            A little collection of random things. I thought you might enjoy.
+                        </p>
+
+                        <p>
+                            From the clouds, cats, trains, to buildings.
+                            Nothing too special just little things that
+                            caught my attention and felt worth sharing
+                            with you.
+                        </p>
+
+                        <p>
+                            I hope you find something lovely in these
+                            little moments too. Sometimes, it's the
+                            simplest things that make a day a little
+                            better 🤍
+                        </p>
+                    </div>
+                </header>
+
+                <section class="things-to-share-gallery-section">
+                    <div class="things-to-share-gallery-heading">
+                        <div>
+                            <p>PERSONAL COLLECTION</p>
+                            <h3>Little Things</h3>
+                        </div>
+
+                        <span id="things-to-share-count">
+                            0 PHOTOS
+                        </span>
+                    </div>
+
+                    <div
+                        id="things-to-share-grid"
+                        class="things-to-share-grid"
+                    ></div>
+                </section>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- THINGS TO SHARE LIGHTBOX -->
+    <div
+        id="things-to-share-lightbox"
+        class="things-to-share-lightbox"
+        aria-hidden="true"
+        hidden
+    >
+        <button
+            id="things-to-share-lightbox-close"
+            class="things-to-share-lightbox-close"
+            type="button"
+            aria-label="Close photo"
+        >
+            &times;
+        </button>
+
+        <button
+            id="things-to-share-previous"
+            class="things-to-share-lightbox-nav"
+            type="button"
+            aria-label="Previous photo"
+        >
+            &#8592;
+        </button>
+
+        <figure class="things-to-share-lightbox-figure">
+            <img
+                id="things-to-share-lightbox-image"
+                alt=""
+            >
+
+            <div
+                id="things-to-share-lightbox-fallback"
+                class="things-to-share-image-fallback"
+                hidden
+            >
+                <strong>Image unavailable</strong>
+                <span id="things-to-share-fallback-filename"></span>
+            </div>
+
+            <figcaption class="things-to-share-lightbox-caption">
+                <div class="things-to-share-photo-meta">
+                    <span id="things-to-share-photo-number"></span>
+                    <span id="things-to-share-photo-date"></span>
+                </div>
+
+                <p id="things-to-share-photo-location"></p>
+                <p id="things-to-share-photo-caption"></p>
+            </figcaption>
+        </figure>
+
+        <button
+            id="things-to-share-next"
+            class="things-to-share-lightbox-nav"
+            type="button"
+            aria-label="Next photo"
+        >
+            &#8594;
+        </button>
+    </div>
+
+    <!-- DOCUMENT OVERLAY -->
+    <div
+        id="document-overlay"
+        class="document-overlay"
+        aria-hidden="true"
+        >
+        <div
+            id="document-panel"
+            class="document-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Case file document"
+        >
+            <button
+            id="document-close"
+            class="document-close"
+            type="button"
+            aria-label="Close document"
+            >
+            &times;
+            </button>
+
+            <div id="document-content" class="document-content"></div>
+        </div>
+    </div>
+
+
+    <!-- ===================================
+        BOOK SYSTEM OVERLAY
+    =================================== -->
+
+    <div
+        id="book-overlay"
+        class="book-overlay"
+        aria-hidden="true"
+        hidden
+    >
+        <button
+            id="book-close"
+            class="book-close"
+            type="button"
+            aria-label="Close book"
+        >
+            &times;
+        </button>
+
+        <div id="book-stage" class="book-stage">
+
+            <!-- BOOK COVER -->
+
+            <section id="book-cover" class="book-cover">
+
+                <div class="book-cover-decoration">
+                    ✦
+                </div>
+
+                <p
+                    id="book-cover-label"
+                    class="book-cover-label"
+                >
+                    PERSONAL COLLECTION
+                </p>
+
+                <h1
+                    id="book-title"
+                    class="book-cover-title"
+                >
+                    MY NOTES
+                </h1>
+
+                <p
+                    id="book-subtitle"
+                    class="book-cover-subtitle"
+                >
+                    A Letter From Me
+                </p>
+
+                <button
+                    id="book-open"
+                    class="book-open-button"
+                    type="button"
+                >
+                    OPEN BOOK
+                </button>
+
+            </section>
+
+            <!-- BOOK READER -->
+
+            <section
+                id="book-reader"
+                class="book-reader"
+                hidden
+            >
+
+                <div class="book-reader-content">
+
+                    <article
+                        id="book-page"
+                        class="book-page"
+                    >
+                    </article>
+
+                    <div class="book-page-footer">
+                        <span>DESVITA CASE FILE</span>
+
+                        <span id="book-total-pages">
+                            0 PAGES
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- PAGE NAVIGATION -->
+
+                <div class="book-navigation">
+
+                    <button
+                        id="book-previous"
+                        class="book-nav-button"
+                        type="button"
+                        disabled
+                    >
+                        ← PREVIOUS
+                    </button>
+
+                    <span
+                        id="book-page-number"
+                        class="book-page-number"
+                        aria-live="polite"
+                    >
+                        PAGE 00 / 00
+                    </span>
+
+                    <button
+                        id="book-next"
+                        class="book-nav-button"
+                        type="button"
+                        disabled
+                    >
+                        NEXT →
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+    <!-- TEMPORARY FILE NOTICE -->
+    <div id="board-notice" class="board-notice"
+        role="status" hidden>
+        <span class="notice-label">FILE STATUS</span>
+        <strong id="notice-title">FILE</strong>
+        <p>This file will be available in the next stage.</p>
+    </div>
+
+    <!-- PHOTO LIGHTBOX -->
+    <div id="photo-lightbox" class="photo-lightbox"
+        hidden>
+        <button id="close-lightbox"
+            class="lightbox-close"
+            aria-label="Close photo">
+            &times;
+        </button>
+
+        <figure>
+            <img id="lightbox-image" src=""
+            alt="Selected photograph">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/animations.js"></script>
+
+</body>
+</html>

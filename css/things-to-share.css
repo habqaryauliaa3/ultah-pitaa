@@ -1,0 +1,859 @@
+
+/* ===================================
+   THINGS TO SHARE
+   DOCUMENT OVERLAY
+=================================== */
+
+.things-to-share-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    overflow-y: auto;
+    padding: 35px 18px;
+
+    background: rgba(5, 12, 20, 0.92);
+    backdrop-filter: blur(7px);
+}
+
+.things-to-share-panel {
+    position: relative;
+
+    width: min(900px, 100%);
+    min-height: 500px;
+
+    margin: auto;
+    padding: clamp(35px, 6vw, 75px);
+
+    color: #293744;
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.4),
+            rgba(255, 255, 255, 0.4)
+        ),
+        #f2eadc;
+
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.45);
+}
+
+.things-to-share-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 5;
+
+    width: 40px;
+    height: 40px;
+
+    margin: -20px -20px 0 0;
+
+    border: 1px solid rgba(41, 55, 68, 0.3);
+    border-radius: 50%;
+
+    color: #293744;
+    background: rgba(242, 234, 220, 0.95);
+
+    font-size: 1.7rem;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.things-to-share-close:hover {
+    color: #b64f58;
+    border-color: #b64f58;
+}
+
+.things-to-share-close:focus-visible,
+.things-to-share-lightbox button:focus-visible {
+    outline: 3px solid #a8d8f0;
+    outline-offset: 4px;
+}
+
+/* ===================================
+   DOCUMENT INTRODUCTION
+=================================== */
+
+.things-to-share-header {
+    max-width: 690px;
+    margin: 35px auto 65px;
+    text-align: center;
+}
+
+.things-to-share-label {
+    margin: 0 0 20px;
+
+    color: #8b9eaa;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+}
+
+.things-to-share-header h2 {
+    margin: 0;
+
+    color: #293744;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.things-to-share-divider {
+    width: 65px;
+    height: 2px;
+
+    margin: 28px auto;
+
+    background: #c8787c;
+}
+
+.things-to-share-intro {
+    color: #66727a;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.things-to-share-intro p {
+    margin: 0 0 17px;
+}
+
+/* ===================================
+   GALLERY HEADING
+=================================== */
+
+.things-to-share-gallery-section {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.things-to-share-gallery-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 17px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid rgba(41, 55, 68, 0.2);
+}
+
+.things-to-share-gallery-heading p {
+    margin: 0 0 6px;
+
+    color: #9b7b7b;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+}
+
+.things-to-share-gallery-heading h3 {
+    margin: 0;
+
+    color: #293744;
+
+    font-size: 1.7rem;
+    font-weight: 400;
+}
+
+.things-to-share-gallery-heading > span {
+    color: #87949b;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+}
+
+/* ===================================
+   PHOTO GRID
+=================================== */
+
+.things-to-share-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.things-to-share-card {
+    min-width: 0;
+    padding: 0;
+
+    border: 0;
+    color: #293744;
+    background: transparent;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.things-to-share-card-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    background: #e2d9ca;
+    box-shadow: 0 4px 12px rgba(40, 45, 50, 0.13);
+}
+
+.things-to-share-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.35s ease;
+}
+
+
+/* =========================================
+   5.5.5 — THINGS TO SHARE INTERACTION
+========================================= */
+
+/* CARD BASE INTERACTION */
+.things-to-share-card {
+    transition: translate 0.25s ease;
+}
+
+/* IMAGE INTERACTION */
+.things-to-share-card-image {
+    transition: box-shadow 0.3s ease;
+}
+
+.things-to-share-card-image img {
+    transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
+}
+
+/* HOVER — MOUSE / TRACKPAD ONLY */
+@media (hover: hover) and (pointer: fine) {
+
+    .things-to-share-card:hover {
+        translate: 0 -4px;
+    }
+
+    .things-to-share-card:hover img {
+        transform: scale(1.045);
+    }
+
+    .things-to-share-card:hover .things-to-share-card-image {
+        box-shadow:
+            0 8px 20px rgba(40, 45, 50, 0.18);
+    }
+}
+
+/* PRESS / CLICK FEEDBACK */
+.things-to-share-card:active {
+    translate: 0 -1px;
+}
+
+/* KEYBOARD FOCUS */
+.things-to-share-card:focus-visible {
+    outline: 3px solid #a8d8f0;
+    outline-offset: 5px;
+}
+
+
+.things-to-share-card-info {
+    padding: 13px 2px 5px;
+}
+
+.things-to-share-card-number {
+    display: block;
+
+    color: #a16d73;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.things-to-share-card-date {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #8a969c;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+}
+
+.things-to-share-card-caption {
+    margin: 9px 0 0;
+
+    color: #53616b;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.things-to-share-card-fallback,
+.things-to-share-image-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 140px;
+    padding: 20px;
+
+    color: #65727c;
+    background: #e5ded2;
+
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.things-to-share-card-fallback strong,
+.things-to-share-image-fallback strong {
+    font-size: 0.85rem;
+}
+
+.things-to-share-card-fallback span,
+.things-to-share-image-fallback span {
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+}
+
+.things-to-share-empty {
+    grid-column: 1 / -1;
+
+    padding: 40px 15px;
+
+    color: #87949b;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* ===================================
+   PHOTO LIGHTBOX
+=================================== */
+
+.things-to-share-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 65px 25px 35px;
+
+    background: rgba(5, 10, 16, 0.96);
+}
+
+.things-to-share-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+
+    color: white;
+    background: transparent;
+
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.things-to-share-lightbox-close:hover {
+    color: #efb6cd;
+    border-color: #efb6cd;
+}
+
+.things-to-share-lightbox-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: min(760px, 75vw);
+    max-height: 100%;
+    margin: 0;
+
+    text-align: center;
+}
+
+.things-to-share-lightbox-figure > img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 62vh;
+
+    object-fit: contain;
+
+    border: 6px solid #f3eee5;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.things-to-share-lightbox-figure .things-to-share-image-fallback {
+    width: min(600px, 100%);
+    min-height: 250px;
+}
+
+.things-to-share-lightbox-caption {
+    width: 100%;
+    margin-top: 20px;
+
+    color: #f3eee5;
+    font-family: Arial, sans-serif;
+}
+
+.things-to-share-photo-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #efb6cd;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+}
+
+.things-to-share-photo-location {
+    margin: 10px 0 0;
+
+    color: #a8d8f0;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+}
+
+.things-to-share-photo-caption {
+    margin: 12px auto 0;
+    max-width: 600px;
+
+    color: #f3eee5;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.things-to-share-lightbox-nav {
+    flex: 0 0 auto;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.things-to-share-lightbox-nav:hover:not(:disabled) {
+    color: #efb6cd;
+    border-color: #efb6cd;
+}
+
+.things-to-share-lightbox-nav:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 600px) {
+    .things-to-share-overlay {
+        padding: 12px;
+    }
+
+    .things-to-share-panel {
+        padding: 35px 22px;
+    }
+
+    .things-to-share-header {
+        margin-top: 30px;
+        margin-bottom: 45px;
+    }
+
+    .things-to-share-intro {
+        font-size: 0.93rem;
+        line-height: 1.8;
+    }
+
+    .things-to-share-grid {
+        gap: 20px 13px;
+    }
+
+    .things-to-share-gallery-heading h3 {
+        font-size: 1.4rem;
+    }
+
+    .things-to-share-lightbox {
+        gap: 8px;
+        padding: 65px 10px 25px;
+    }
+
+    .things-to-share-lightbox-figure {
+        width: calc(100% - 88px);
+    }
+
+    .things-to-share-lightbox-figure > img {
+        max-height: 55vh;
+    }
+
+    .things-to-share-lightbox-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .things-to-share-photo-caption {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .things-to-share-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .things-to-share-gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   5.5.6 — THINGS TO SHARE RESPONSIVE
+========================================= */
+
+/* MOBILE TOUCH TARGETS */
+@media (max-width: 600px) {
+
+    .things-to-share-close,
+    .things-to-share-lightbox-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .things-to-share-lightbox-nav {
+        width: 44px;
+        height: 44px;
+    }
+
+    .things-to-share-lightbox-figure {
+        width: calc(100% - 104px);
+    }
+
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+    .things-to-share-card,
+    .things-to-share-card-image,
+    .things-to-share-card-image img {
+        transition: none !important;
+    }
+
+    .things-to-share-card:hover {
+        translate: none;
+    }
+
+    .things-to-share-card:hover img {
+        transform: none;
+    }
+
+    .things-to-share-card:active {
+        translate: none;
+    }
+
+}
+
+
+/* =========================================
+   5.8.3 — THINGS TO SHARE ANIMATIONS
+========================================= */
+
+/* -----------------------------------------
+   DOCUMENT OVERLAY & PANEL
+----------------------------------------- */
+
+@keyframes thingsToShareOverlayEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes thingsToSharePanelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.things-to-share-overlay.is-opening {
+    animation: thingsToShareOverlayEnter 0.35s ease both;
+}
+
+.things-to-share-overlay.is-opening .things-to-share-panel {
+    animation:
+        thingsToSharePanelEnter
+        0.55s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+
+/* -----------------------------------------
+   PHOTO STAGGER
+----------------------------------------- */
+
+@keyframes thingsToSharePhotoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.things-to-share-overlay.is-opening .things-to-share-card {
+    opacity: 0;
+
+    animation:
+        thingsToSharePhotoEnter
+        0.5s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+
+    animation-delay: var(--things-to-share-delay, 0ms);
+}
+
+
+/* -----------------------------------------
+   PHOTO HOVER & PRESS FEEDBACK
+----------------------------------------- */
+
+.things-to-share-card {
+    transition:
+        translate 0.25s ease,
+        opacity 0.3s ease;
+}
+
+.things-to-share-card-image {
+    transition:
+        box-shadow 0.3s ease;
+}
+
+.things-to-share-card-image img {
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .things-to-share-card:hover {
+        translate: 0 -4px;
+    }
+
+    .things-to-share-card:hover .things-to-share-card-image {
+        box-shadow:
+            0 10px 24px rgba(40, 45, 50, 0.2);
+    }
+
+    .things-to-share-card:hover .things-to-share-card-image img {
+        transform: scale(1.05);
+    }
+}
+
+.things-to-share-card:active {
+    translate: 0 -1px;
+}
+
+
+/* -----------------------------------------
+   LIGHTBOX OPENING
+----------------------------------------- */
+
+@keyframes thingsToShareLightboxEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes thingsToShareFigureEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.things-to-share-lightbox.is-opening {
+    animation:
+        thingsToShareLightboxEnter
+        0.3s
+        ease
+        both;
+}
+
+.things-to-share-lightbox.is-opening .things-to-share-lightbox-figure {
+    animation:
+        thingsToShareFigureEnter
+        0.45s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+
+/* -----------------------------------------
+   LIGHTBOX METADATA REVEAL
+----------------------------------------- */
+
+@keyframes thingsToShareMetadataEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.things-to-share-lightbox.is-opening .things-to-share-lightbox-caption {
+    animation:
+        thingsToShareMetadataEnter
+        0.5s
+        ease
+        0.12s
+        both;
+}
+
+
+/* -----------------------------------------
+   LIGHTBOX BUTTON FEEDBACK
+----------------------------------------- */
+
+.things-to-share-lightbox-close,
+.things-to-share-lightbox-nav {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease;
+}
+
+.things-to-share-lightbox-close:active,
+.things-to-share-lightbox-nav:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.things-to-share-lightbox-close:focus-visible,
+.things-to-share-lightbox-nav:focus-visible {
+    outline: 3px solid #a8d8f0;
+    outline-offset: 4px;
+}
+
+
+/* -----------------------------------------
+   REDUCED MOTION
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .things-to-share-overlay.is-opening,
+    .things-to-share-overlay.is-opening .things-to-share-panel,
+    .things-to-share-overlay.is-opening .things-to-share-card,
+    .things-to-share-lightbox.is-opening,
+    .things-to-share-lightbox.is-opening .things-to-share-lightbox-figure,
+    .things-to-share-lightbox.is-opening .things-to-share-lightbox-caption {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+
+    .things-to-share-card,
+    .things-to-share-card-image,
+    .things-to-share-card-image img,
+    .things-to-share-lightbox-close,
+    .things-to-share-lightbox-nav {
+        transition: none !important;
+    }
+
+    .things-to-share-card:hover,
+    .things-to-share-card:active {
+        translate: none;
+    }
+
+    .things-to-share-card:hover img {
+        transform: none;
+    }
+
+    .things-to-share-lightbox-close:active,
+    .things-to-share-lightbox-nav:active:not(:disabled) {
+        transform: none;
+    }
+}

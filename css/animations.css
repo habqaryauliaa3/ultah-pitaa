@@ -1,0 +1,881 @@
+/* =========================================
+   5.1 — DOCUMENT TRANSITIONS
+========================================= */
+
+/* Document content entrance */
+
+@keyframes documentContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Document content stagger */
+
+.document-overlay.is-open .document-content > * {
+    animation: documentContentEnter 0.45s ease both;
+}
+
+.document-overlay.is-open .document-content > *:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.document-overlay.is-open .document-content > *:nth-child(2) {
+    animation-delay: 0.09s;
+}
+
+.document-overlay.is-open .document-content > *:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.document-overlay.is-open .document-content > *:nth-child(4) {
+    animation-delay: 0.19s;
+}
+
+.document-overlay.is-open .document-content > *:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+/* Document close button */
+
+.document-close {
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.3s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .document-overlay *,
+    .document-overlay *::before,
+    .document-overlay *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   5.2 — GENERAL DOCUMENT SCROLL REVEAL
+========================================= */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Prevent conflict with 5.1 entrance animation */
+
+.document-overlay.is-open .document-content > *.scroll-reveal {
+    animation: none;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+.birthday-note,
+.wish-card,
+.evidence-entry {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.birthday-note:hover {
+  transform: translateY(-3px) rotate(0deg);
+  box-shadow: 3px 7px 14px rgba(30, 40, 55, 0.12);
+}
+
+.wish-card:hover {
+  transform: translateX(3px);
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .document-overlay,
+  .document-panel,
+  .document-close,
+  .birthday-note,
+  .wish-card,
+  .evidence-entry {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .document-overlay.is-open .document-panel,
+  .document-overlay.is-open .document-meta,
+  .document-overlay.is-open .document-title {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   5.6 — TIMELINE ANIMATIONS
+========================================= */
+
+/* CHAPTER CARD REVEAL */
+
+.timeline-entry .timeline-card {
+    opacity: 0;
+    transform: translateY(24px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.timeline-entry.is-visible .timeline-card {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 0.16s;
+}
+
+/* MARKER DOT REVEAL */
+
+.timeline-entry .timeline-marker-dot {
+    opacity: 0;
+    transform: scale(0.45);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.timeline-entry.is-visible .timeline-marker-dot {
+    opacity: 1;
+    transform: scale(1.08);
+
+    background: #7894b2;
+
+    box-shadow:
+        0 0 0 4px #f4efdf,
+        0 0 0 6px rgba(120, 148, 178, 0.15);
+
+    transition-delay: 0.05s;
+}
+
+/* MARKER NUMBER REVEAL */
+
+.timeline-entry .timeline-marker-number {
+    opacity: 0;
+
+    transition: opacity 0.45s ease;
+}
+
+.timeline-entry.is-visible .timeline-marker-number {
+    opacity: 1;
+
+    transition-delay: 0.12s;
+}
+
+/* FINAL RECORD REVEAL */
+
+.beginning-ending[data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.beginning-ending[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* READING PROGRESS */
+
+.beginning-progress-fill {
+    transition: width 0.12s linear;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-entry .timeline-card,
+    .timeline-entry .timeline-marker-dot,
+    .timeline-entry .timeline-marker-number,
+    .beginning-ending[data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .document-timeline::after {
+        transition: none;
+    }
+
+    .document-timeline {
+        --timeline-progress: 1;
+    }
+
+    .beginning-progress-fill {
+        transition: none;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-entry[data-reveal],
+  .beginning-ending[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline-entry .timeline-card,
+  .timeline-entry .timeline-marker-dot,
+  .beginning-progress-fill {
+    transition: none;
+  }
+}
+
+
+
+/* =========================================
+   5.5.4 — REALISTIC BOOK PAGE FLIP
+========================================= */
+
+/* BOOK COVER OPENING */
+
+/* =========================================
+   5.7 — BOOK OPENING
+========================================= */
+
+/* COVER SWINGS OPEN */
+
+.book-cover.cover-opening {
+    animation: bookCoverOpen 0.85s
+        cubic-bezier(0.65, 0, 0.35, 1) forwards;
+
+    pointer-events: none;
+}
+
+@keyframes bookCoverOpen {
+    0% {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: rotateY(-150deg);
+        opacity: 0;
+    }
+}
+
+/* FIRST PAGE REVEAL */
+
+.book-reader.reader-opening {
+    animation: bookReaderReveal 0.7s ease both;
+}
+
+@keyframes bookReaderReveal {
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 0.35;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* FIRST PAGE CONTENT */
+
+.book-reader.reader-opening .book-page-inner {
+    animation: firstPageContentEnter 0.65s ease both;
+    animation-delay: 0.2s;
+}
+
+@keyframes firstPageContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   5.7 — BOOK CLOSING
+========================================= */
+
+.book-cover.cover-closing {
+    animation: bookCoverClose 0.65s
+        cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    pointer-events: none;
+}
+
+@keyframes bookCoverClose {
+    0% {
+        transform: rotateY(-135deg);
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+}
+
+.book-reader.reader-closing {
+    animation: bookReaderDisappear 0.35s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes bookReaderDisappear {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+}
+
+/* PAGE FLIP SHEET */
+
+.book-page-flip-sheet {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    width: 100%;
+    min-height: 100%;
+
+    background: #f2e8d5;
+
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+
+    pointer-events: none;
+
+    box-shadow:
+        0 0 12px rgba(50, 35, 20, 0.18);
+}
+
+/* BACK SIDE OF PAPER */
+
+.book-page-flip-sheet::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(110, 84, 53, 0.12),
+            transparent 12%,
+            transparent 88%,
+            rgba(110, 84, 53, 0.08)
+        ),
+        #eee2cd;
+
+    transform: rotateY(180deg);
+
+    backface-visibility: hidden;
+}
+
+/* NEXT PAGE */
+
+.book-page-flip-sheet.flip-next {
+    transform-origin: left center;
+
+    animation: realisticFlipNext 0.48s
+        cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+@keyframes realisticFlipNext {
+    0% {
+        transform: rotateY(0);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    35% {
+        box-shadow: 12px 0 20px rgba(0, 0, 0, 0.16);
+    }
+
+    100% {
+        transform: rotateY(-180deg);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+}
+
+/* PREVIOUS PAGE */
+
+.book-page-flip-sheet.flip-previous {
+    transform-origin: right center;
+
+    animation: realisticFlipPrevious 0.48s
+        cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+@keyframes realisticFlipPrevious {
+    0% {
+        transform: rotateY(0);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    35% {
+        box-shadow: -12px 0 20px rgba(0, 0, 0, 0.16);
+    }
+
+    100% {
+        transform: rotateY(180deg);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+}
+
+/* Reader appearance */
+
+.book-reader.reader-visible {
+    animation: bookReaderAppear 0.45s ease both;
+}
+
+@keyframes bookReaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Next page */
+
+.book-page.flip-next {
+    animation: pageFlipNext 0.48s ease-in-out;
+}
+
+@keyframes pageFlipNext {
+    0% {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+
+    45% {
+        opacity: 0.3;
+        transform: rotateY(-75deg);
+    }
+
+    55% {
+        opacity: 0.3;
+        transform: rotateY(75deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+/* Previous page */
+
+.book-page.flip-previous {
+    animation: pageFlipPrevious 0.48s ease-in-out;
+}
+
+@keyframes pageFlipPrevious {
+    0% {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+
+    45% {
+        opacity: 0.3;
+        transform: rotateY(75deg);
+    }
+
+    55% {
+        opacity: 0.3;
+        transform: rotateY(-75deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .book-reader.reader-visible,
+    .book-page.flip-next,
+    .book-page.flip-previous {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   5.3 — FLOATING HEARTS
+========================================= */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 10;
+    isolation: isolate;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -60px;
+
+    display: block;
+
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    line-height: 1;
+
+    opacity: 0;
+
+    pointer-events: none;
+    user-select: none;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.25),
+        0 2px 8px rgba(0, 0, 0, 0.12);
+
+    will-change: transform, opacity;
+
+    animation:
+        floatingHeartRise
+        var(--heart-duration)
+        linear
+        var(--heart-delay)
+        infinite;
+}
+
+@keyframes floatingHeartRise {
+
+    0% {
+        transform:
+            translate3d(0, 0, 0)
+            rotate(-15deg);
+
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.75;
+    }
+
+    50% {
+        transform:
+            translate3d(
+                calc(var(--heart-drift) * 0.5),
+                -50vh,
+                0
+            )
+            rotate(15deg);
+
+        opacity: 0.55;
+    }
+
+    85% {
+        opacity: 0.45;
+    }
+
+    100% {
+        transform:
+            translate3d(
+                var(--heart-drift),
+                -115vh,
+                0
+            )
+            rotate(-15deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+    .floating-heart {
+        text-shadow: none;
+    }
+}
+
+
+/* =========================================
+   5.3 — TWINKLING HEARTS AROUND NOTES
+========================================= */
+
+#heart-decoration-layer {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 11;
+}
+
+.twinkling-heart {
+    position: absolute;
+
+    display: block;
+
+    font-family: Arial, sans-serif;
+    line-height: 1;
+
+    pointer-events: none;
+    user-select: none;
+
+    opacity: 0;
+
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.4),
+        0 0 9px currentColor;
+
+    animation:
+        heartTwinkle
+        var(--twinkle-duration)
+        ease-in-out
+        var(--twinkle-delay)
+        infinite;
+}
+
+
+/* HEART TWINKLING */
+
+@keyframes heartTwinkle {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-15deg);
+    }
+
+    20% {
+        opacity: 0.85;
+        transform: scale(1.15) rotate(8deg);
+    }
+
+    40% {
+        opacity: 0.15;
+        transform: scale(0.85) rotate(-5deg);
+    }
+
+    65% {
+        opacity: 0.75;
+        transform: scale(1) rotate(10deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-15deg);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .twinkling-heart {
+        text-shadow: 0 0 5px currentColor;
+    }
+}
+
+/* =========================================
+   5.4 — DECORATIVE EFFECTS
+========================================= */
+
+
+/* SOFT AMBIENT GLOW */
+
+#board-screen {
+    position: relative;
+    isolation: isolate;
+}
+
+#board-screen::before {
+    content: "";
+
+    position: absolute;
+    top: 5%;
+    left: 50%;
+
+    width: min(90vw, 1050px);
+    height: min(75vw, 750px);
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse,
+        rgba(121, 184, 216, 0.12) 0%,
+        rgba(121, 184, 216, 0.065) 38%,
+        rgba(121, 184, 216, 0.02) 65%,
+        transparent 78%
+    );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* CASE NODE GLOW */
+
+.case-node {
+    transition:
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+}
+
+.case-node:hover {
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.20),
+        0 0 12px rgba(168, 216, 240, 0.28),
+        0 0 24px rgba(168, 216, 240, 0.12);
+
+    filter: brightness(1.045);
+}
+
+
+/* OTHER CARD GLOW */
+
+.birthday-note:hover,
+.wish-card:hover,
+.evidence-entry:hover {
+    box-shadow: var(--glow-blue-soft);
+}
+
+
+/* DOCUMENT DECORATIVE GLOW */
+
+.document-panel {
+    box-shadow:
+        var(--shadow-panel),
+        0 0 35px rgba(168, 216, 240, 0.045);
+}
+
+
+/* BOOK DECORATIVE GLOW */
+
+.book-reader {
+    box-shadow:
+        var(--shadow-panel),
+        0 0 28px rgba(168, 216, 240, 0.045);
+}
+
+
+/* DECORATIVE SPARKLE */
+
+@keyframes decorativeSparkle {
+    0% {
+        opacity: 0.15;
+        transform: scale(0.65) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(1.15) rotate(45deg);
+    }
+
+    100% {
+        opacity: 0.15;
+        transform: scale(0.65) rotate(90deg);
+    }
+}
+
+.decorative-sparkle {
+    display: inline-block;
+    color: var(--sparkle-blue);
+
+    text-shadow:
+        0 0 5px var(--sparkle-blue),
+        0 0 12px rgba(168, 216, 240, 0.25);
+
+    animation: decorativeSparkle 3s ease-in-out infinite;
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .decorative-sparkle {
+        animation: none;
+        opacity: 0.65;
+    }
+
+    .case-node,
+    .birthday-note,
+    .wish-card,
+    .evidence-entry,
+    .document-panel,
+    .book-reader {
+        transition: none;
+    }
+}

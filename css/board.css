@@ -1,0 +1,534 @@
+/* ===================================
+   THE CASE FILE: DESVITA
+   INVESTIGATION BOARD
+=================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+.board-screen {
+  min-height: 100vh;
+  padding: 35px clamp(16px, 5vw, 70px);
+  color: #edf4f8;
+  background:
+    radial-gradient(ellipse at top, rgba(83, 133, 160, 0.16), transparent 60%),
+    #101923;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* HEADER */
+
+.board-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1250px;
+  margin: 0 auto 32px;
+}
+
+.board-classification {
+  margin: 0 0 10px;
+  color: #a8d8f0;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.board-header h1 {
+  margin: 0;
+  color: #f4f1eb;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: 0.06em;
+}
+
+.board-subtitle {
+  margin: 10px 0 0;
+  color: #b9c8d2;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.board-stamp {
+  padding: 12px 16px;
+  border: 1px solid rgba(168, 216, 240, 0.55);
+  color: #a8d8f0;
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  transform: rotate(2deg);
+}
+
+.board-stamp span {
+  display: block;
+  margin-top: 7px;
+  color: #efb6cd;
+  font-size: 0.6rem;
+}
+
+/* TOOLBAR */
+
+.board-toolbar {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1250px;
+  margin: 0 auto 12px;
+  color: #a8d8f0;
+  font-family: Arial, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.17em;
+}
+
+/* CORKBOARD */
+
+
+.board-canvas {
+  display: grid;
+
+  /* 4 kolom */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  /* 5 baris */
+  grid-template-areas:
+    "birthday photo01 . memory"
+    "beginning . littlenote ."
+    "photo02 . mynotes share09"
+    "wishes . things ."
+    ". . final .";
+
+  grid-template-rows: repeat(5, minmax(145px, auto));
+
+  gap: 28px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 55px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  border: 8px solid #263442;
+  border-radius: 5px;
+
+  background-color: #72513c;
+
+    background-image:
+    radial-gradient(
+        ellipse at center,
+        rgba(160, 119, 83, 0.18),
+        transparent 75%
+    ),
+    linear-gradient(
+        135deg,
+        #76543f,
+        #624532
+    );
+
+    background-position: center;
+    background-size: cover;
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.35),
+    inset 0 0 25px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ===================================
+   RED INVESTIGATION CONNECTIONS
+=================================== */
+
+.board-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.board-connections path {
+  fill: none;
+  stroke: #c84f55;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.board-canvas > .case-node {
+  z-index: 1;
+}
+
+/* NODE BASE */
+
+.case-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 125px;
+  padding: 22px 17px 17px;
+  border: 0;
+  border-radius: 2px;
+  color: #263442;
+  text-align: left;
+  cursor: pointer;
+  background-image: none;
+    background-color: #eee5d5;
+  background-position: center;
+  background-size: 100% 100%;
+  box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.case-node:hover {
+  z-index: 2;
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: 5px 13px 20px rgba(0, 0, 0, 0.35);
+}
+
+.case-node:focus-visible {
+  outline: 3px solid #a8d8f0;
+  outline-offset: 5px;
+}
+
+
+/* RED CIRCULAR PAPER PIN */
+
+.node-pin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+
+  width: 21px;
+  height: 21px;
+
+  transform: translateX(-50%);
+
+  border: 3px solid #f2d8d1;
+  border-radius: 50%;
+
+  background: #c84f55;
+
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+
+.node-number {
+  margin-bottom: 9px;
+  color: #65849a;
+  font-family: Arial, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+}
+
+.case-node strong {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.2;
+}
+
+.node-description {
+  margin-top: 8px;
+  color: #66727a;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+
+/* ===================================
+   NODE POSITIONS
+=================================== */
+
+.node-birthday {
+  grid-area: birthday;
+  transform: rotate(-2deg);
+}
+
+.node-photo-01 {
+  grid-area: photo01;
+  transform: rotate(2deg);
+}
+
+.node-memory {
+  grid-area: memory;
+  transform: rotate(2deg);
+}
+
+.node-beginning {
+  grid-area: beginning;
+  transform: rotate(2deg);
+}
+
+.node-little-note {
+  grid-area: littlenote;
+  transform: rotate(-2deg);
+}
+
+.node-photo-02 {
+  grid-area: photo02;
+  transform: rotate(-2deg);
+}
+
+.node-my-notes {
+  grid-area: mynotes;
+  transform: rotate(2deg);
+}
+
+.node-share09 {
+  grid-area: share09;
+  transform: rotate(-2deg);
+}
+
+.node-wishes {
+  grid-area: wishes;
+  transform: rotate(2deg);
+}
+
+.node-things {
+  grid-area: things;
+  transform: rotate(-2deg);
+}
+
+.node-final {
+  grid-area: final;
+  transform: rotate(-1deg);
+}
+
+/* PHOTO NODES */
+
+.photo-node {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 13px 13px 12px;
+  background-image: url("../assets/textures/kertas_vertikal.png");
+  text-align: center;
+}
+
+.photo-node img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 10px;
+  object-fit: cover;
+  border: 4px solid #fffaf0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.photo-node strong {
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+}
+
+/* FOOTER */
+
+.board-footer {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1250px;
+  margin: 18px auto 0;
+  color: #8194a2;
+  font-family: Arial, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+}
+
+/* TEMPORARY NOTICE */
+
+.board-notice {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  width: min(330px, calc(100% - 44px));
+  padding: 20px;
+  border: 1px solid #a8d8f0;
+  border-left: 4px solid #efb6cd;
+  background: #172533;
+  color: #edf4f8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.notice-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #a8d8f0;
+  font-family: Arial, sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+}
+
+.board-notice strong {
+  font-size: 1.1rem;
+}
+
+.board-notice p {
+  margin-bottom: 0;
+  color: #bdcbd4;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* PHOTO LIGHTBOX */
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(5, 10, 16, 0.91);
+}
+
+.photo-lightbox figure {
+  max-width: min(850px, 90vw);
+  max-height: 85vh;
+  margin: 0;
+  text-align: center;
+}
+
+.photo-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: auto;
+  object-fit: contain;
+  border: 7px solid #f3eee5;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.45);
+}
+
+.photo-lightbox figcaption {
+  margin-top: 13px;
+  color: #f3eee5;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: #efb6cd;
+  border-color: #efb6cd;
+}
+
+/* ===================================
+   RESET CASE FILE BUTTON
+=================================== */
+
+/* ===================================
+   RESET CASE FILE BUTTON
+=================================== */
+
+.reset-case-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: fit-content;
+  margin: 50px auto 35px;
+  padding: 12px 22px;
+
+  background: rgba(12, 25, 43, 0.9);
+  color: #dce9f5;
+
+  border: 1px solid rgba(173, 205, 231, 0.35);
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.reset-case-button:hover {
+  background: #29435d;
+  border-color: #a9cce8;
+  transform: translateY(-2px);
+}
+
+.reset-icon {
+  font-size: 18px;
+  color: #f0b8bd;
+  line-height: 1;
+}
+
+.reset-case-button:focus-visible {
+  outline: 2px solid #f0b8bd;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .reset-case-button {
+    top: 12px;
+    right: 12px;
+    padding: 9px 11px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   5.5.1 — BOARD CARD HOVER
+========================================= */
+
+.case-node {
+    transition:
+        translate 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.case-node:hover {
+    translate: 0 -4px;
+
+    box-shadow:
+        0 9px 18px rgba(0, 0, 0, 0.28),
+        0 0 12px rgba(168, 216, 240, 0.22);
+
+    filter: brightness(1.035);
+}
+
+/* =========================================
+   5.5.2 — BOARD CARD CLICK FEEDBACK
+========================================= */
+
+.case-node:active {
+    translate: 0 1px;
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.25);
+
+    filter: brightness(0.96);
+}

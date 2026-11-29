@@ -1,0 +1,530 @@
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 768px) {
+    .login-container {
+        max-width: 440px;
+        padding: 32px 30px 25px;
+    }
+
+    .login-header {
+        padding: 32px 0 27px;
+    }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 20px 15px;
+    }
+
+    .login-container {
+        padding: 25px 21px 22px;
+        border-radius: 16px;
+    }
+
+    .terminal-top {
+        font-size: 0.58rem;
+        letter-spacing: 1px;
+    }
+
+    .login-header {
+        padding: 30px 0 25px;
+    }
+
+    .login-header h1 {
+        font-size: clamp(1.9rem, 9vw, 2.5rem);
+    }
+
+    .login-header h1 span {
+        letter-spacing: 4px;
+    }
+
+    .archive-number {
+        font-size: 0.58rem;
+        letter-spacing: 1px;
+    }
+
+    .verification-heading h2 {
+        font-size: 0.75rem;
+    }
+
+    .verification-description {
+        font-size: 0.8rem;
+    }
+
+    .access-input {
+        height: 58px;
+        font-size: 1.3rem;
+        letter-spacing: 9px;
+    }
+
+    .access-button {
+        min-height: 51px;
+        font-size: 0.72rem;
+    }
+
+    .login-footer {
+        gap: 8px;
+    }
+
+    .login-footer p {
+        font-size: 0.52rem;
+        letter-spacing: 1.3px;
+    }
+
+    .footer-line {
+        width: 22px;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 350px) {
+    .login-container {
+        padding: 22px 16px;
+    }
+
+    .login-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .login-header h1 span {
+        font-size: 0.65em;
+    }
+
+    .access-input {
+        letter-spacing: 7px;
+    }
+}
+
+
+/* ===================================
+   INVESTIGATION BOARD RESPONSIVE
+=================================== */
+
+
+@media (max-width: 900px) {
+  .board-canvas {
+    gap: 20px;
+    padding: 30px 20px;
+    grid-template-rows: repeat(5, minmax(125px, auto));
+  }
+
+  .case-node {
+    padding: 18px 12px;
+  }
+
+  .board-header {
+    align-items: flex-start;
+  }
+}
+
+
+/* KEEP DESKTOP BOARD LAYOUT ON MOBILE */
+
+@media (max-width: 560px) {
+  .board-screen {
+    padding: 25px 13px;
+    overflow-x: auto;
+  }
+
+  .board-canvas {
+    width: 1000px;
+    min-width: 1000px;
+    max-width: none;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-areas:
+      "birthday photo01 . memory"
+      "beginning . littlenote ."
+      "photo02 . mynotes ."
+      "wishes . things ."
+      ". . final .";
+
+    grid-template-rows: repeat(5, minmax(145px, auto));
+
+    gap: 28px;
+    padding: 35px;
+  }
+
+  .board-connections {
+    opacity: 0.9;
+  }
+
+  .case-node {
+    min-height: 135px;
+    padding: 18px 12px;
+  }
+
+  .photo-node {
+    min-height: 175px;
+  }
+
+  .photo-node img {
+    height: 125px;
+  }
+
+  .board-footer {
+    gap: 12px;
+    font-size: 0.5rem;
+  }
+
+  .photo-lightbox {
+    padding: 15px;
+  }
+
+  .photo-lightbox figure {
+    max-width: 95vw;
+  }
+
+  .photo-lightbox img {
+    max-height: 70vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-node {
+    transition: none;
+  }
+
+  .case-node:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   DOCUMENT RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .document-overlay {
+    padding: 24px 16px;
+  }
+
+  .document-panel {
+    width: min(760px, 100%);
+  }
+
+  .document-content {
+    padding: 55px 45px 60px;
+  }
+}
+
+/* =========================================
+   TABLET AND SMALL LAPTOP
+========================================= */
+
+@media (max-width: 700px) {
+  .document-overlay {
+    padding: 16px 12px;
+  }
+
+  .document-panel {
+    min-height: 500px;
+  }
+
+  .document-content {
+    padding: 48px 30px 45px;
+  }
+
+
+  .document-subtitle {
+    font-size: 15px;
+  }
+
+  .document-paragraph {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .document-section-title {
+    font-size: 19px;
+  }
+
+  .timeline-title {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .document-overlay {
+    padding: 8px;
+  }
+
+  .document-panel {
+    min-height: 0;
+    border-radius: 4px;
+  }
+
+  .document-content {
+    padding: 48px 20px 40px;
+  }
+
+  .document-close {
+    width: 35px;
+    height: 35px;
+    margin: 10px 10px 0 0;
+  }
+
+  .document-meta {
+    gap: 8px 12px;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .document-title {
+    font-size: clamp(27px, 7vw, 38px);
+    font-size: 29px;
+    letter-spacing: -0.5px;
+  }
+
+  .document-subtitle {
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  .document-paragraph {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .document-closing {
+    font-size: 19px;
+  }
+
+  .document-section {
+    margin: 28px 0;
+  }
+
+  .document-section-heading {
+    gap: 10px;
+  }
+
+  .document-section-title {
+    font-size: 18px;
+  }
+
+  .birthday-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .birthday-note {
+    min-height: auto;
+  }
+
+  .birthday-note:last-child {
+    grid-column: auto;
+  }
+
+  .document-timeline {
+    padding-left: 24px;
+  }
+
+  .timeline-entry::before {
+    left: -24px;
+  }
+
+  .timeline-title {
+    font-size: 18px;
+  }
+
+  .wish-card {
+    padding: 17px;
+  }
+
+  .evidence-title {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 600px) and (min-width: 701px) {
+  .document-overlay {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .document-panel {
+    min-height: 0;
+  }
+}
+
+
+/* =========================================
+   THE BEGINNING — RESPONSIVE
+========================================= */
+
+/* TABLET */
+
+@media (max-width: 700px) {
+  .beginning-introduction {
+    padding: 19px 20px;
+    margin-bottom: 42px;
+  }
+
+  .timeline-heading {
+    margin: 45px 0 35px;
+    gap: 12px;
+  }
+
+  .timeline-heading h2 {
+    font-size: 22px;
+  }
+
+  .timeline-heading-line {
+    width: 30px;
+  }
+
+  .document-timeline {
+    padding-left: 43px;
+    gap: 30px;
+  }
+
+  .document-timeline::before {
+    left: 12px;
+  }
+
+  .timeline-marker {
+    left: -43px;
+    width: 25px;
+  }
+
+  .timeline-card {
+    padding: 22px 20px 18px;
+  }
+
+  .timeline-title {
+    font-size: 21px;
+  }
+
+  .beginning-ending {
+    padding: 25px;
+    margin-top: 50px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .beginning-reading-progress {
+    top: 5px;
+    padding: 11px 12px;
+    margin-bottom: 27px;
+  }
+
+  .beginning-progress-info {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .beginning-progress-label {
+    font-size: 11px;
+  }
+
+  .beginning-introduction {
+    padding: 17px;
+    margin-bottom: 35px;
+  }
+
+  .timeline-heading {
+    gap: 9px;
+    margin: 38px 0 30px;
+  }
+
+  .timeline-heading h2 {
+    font-size: 19px;
+  }
+
+  .timeline-heading-label {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .timeline-heading-line {
+    width: 20px;
+  }
+
+  .document-timeline {
+    padding-left: 32px;
+    gap: 25px;
+  }
+
+  .document-timeline::before {
+    left: 9px;
+  }
+
+  .timeline-marker {
+    left: -32px;
+    width: 19px;
+    top: 15px;
+  }
+
+  .timeline-marker-dot {
+    width: 11px;
+    height: 11px;
+  }
+
+  .timeline-marker-number {
+    font-size: 9px;
+  }
+
+  .timeline-card {
+    padding: 18px 15px 15px;
+  }
+
+  .timeline-card-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+
+  .timeline-chapter-label {
+    font-size: 9px;
+  }
+
+  .timeline-date {
+    font-size: 9px;
+  }
+
+  .timeline-title {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .timeline-card-footer {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .beginning-ending {
+    padding: 20px 17px;
+    margin-top: 40px;
+  }
+
+  .beginning-ending-title {
+    font-size: 22px;
+  }
+
+  .beginning-ending-footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}

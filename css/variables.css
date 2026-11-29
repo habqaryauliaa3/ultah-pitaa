@@ -1,0 +1,121 @@
+:root {
+    /* ==============================
+       BACKGROUND COLORS
+    ============================== */
+
+    --color-background: #101923;
+    --color-background-soft: #152330;
+    --color-panel: #192936;
+    --color-panel-light: #213746;
+
+    /* ==============================
+       MAIN COLORS
+    ============================== */
+
+    --color-sky-blue: #A8D8F0;
+    --color-soft-blue: #79B8D8;
+    --color-pale-blue: #DCEFFA;
+
+    --color-soft-pink: #EFB6CD;
+    --color-pale-pink: #F8DCE8;
+
+    --color-white: #F5F7FA;
+    --color-muted: #91A5B7;
+
+    /* ==============================
+       STATUS COLORS
+    ============================== */
+
+    --color-success: #A8DFC0;
+    --color-error: #F19AAA;
+
+    /* ==============================
+       BORDER COLORS
+    ============================== */
+
+    --color-border: rgba(168, 216, 240, 0.18);
+    --color-border-strong: rgba(168, 216, 240, 0.35);
+
+    /* ==============================
+       TYPOGRAPHY
+    ============================== */
+
+    --font-main: Arial, Helvetica, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    /* ==============================
+       FONT SIZES
+    ============================== */
+
+    --text-small: 0.7rem;
+    --text-normal: 0.9rem;
+    --text-medium: 1rem;
+    --text-large: 1.3rem;
+    --text-title: clamp(2rem, 5vw, 3.4rem);
+
+    /* ==============================
+       SPACING
+    ============================== */
+
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* ==============================
+       RADIUS
+    ============================== */
+
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --radius-large: 20px;
+
+    /* ==============================
+       SHADOW
+    ============================== */
+
+    --shadow-panel:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+    --shadow-glow:
+        0 0 25px rgba(168, 216, 240, 0.12);
+
+    /* ==============================
+       TRANSITIONS
+    ============================== */
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.35s ease;
+
+   /* ==============================
+       5.4 — DECORATIVE EFFECTS
+    ============================== */
+
+    /* Soft ambient glow */
+
+    --glow-blue-soft:
+        0 0 12px rgba(168, 216, 240, 0.10),
+        0 0 24px rgba(168, 216, 240, 0.06);
+
+    --glow-blue-medium:
+        0 0 10px rgba(168, 216, 240, 0.18),
+        0 0 25px rgba(168, 216, 240, 0.10);
+
+    --glow-pink-soft:
+        0 0 12px rgba(239, 182, 205, 0.14),
+        0 0 24px rgba(239, 182, 205, 0.06);
+
+    /* Decorative sparkle colors */
+
+    --sparkle-blue: rgba(168, 216, 240, 0.85);
+    --sparkle-pink: rgba(239, 182, 205, 0.85);
+    --sparkle-white: rgba(245, 247, 250, 0.9);
+
+    /* Decorative transitions */
+
+    --transition-glow:
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+}
