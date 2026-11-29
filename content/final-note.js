@@ -25,7 +25,7 @@ const finalNote = {
             paragraphs: [
                 "Setelah tanggal tersebut gw milih buat berhenti komunikasi dan ngambil jarak sepenuhnya yaa.",
 
-                "Keputusan ini bukan karena gw membenci lu / menyalahkan lu / pengen buat lu merasa bersalah. Gw cuma merasa sudah waktunya untuk kembali mengarahkan perhatian gw kepada kehidupan dan perjalanan gw sendiri.",
+                "Keputusan ini bukan karena gw membenci lu / menyalahkan lu / pengen buat lu merasa bersalah. Gw cuma merasa udah waktunya buat balik mengarahkan perhatian gw kepada kehidupan dan perjalanan gw sendiri.",
 
                 "Gw juga berharap keputusan ini bisa dihormati. So, nggak perlu menghubungi gw melalui teman atau orang lain untuk menyampaikan pesan ya."
             ]
@@ -49,7 +49,7 @@ const finalNote = {
 
                 "Gw masih punya banyak hal yang ingin gw perjuangkan. Tentang Majelis Permusyawaratan Program Kejuruan alias MPPK, kesempatan buat berkontribusi lebih luas, pendidikan, cita-cita kuliah di luar negeri, dan masa depan di bidang teknologi yang selama ini pengen gw bangun.",
 
-                "Tiga tahun ke depan akan menjadi perjalanan yang cukup panjang buat gw. Gw pengen berkembang, coba lebih banyak hal lagi, memperbaiki kekurangan, dan membuktikan bahwa semua usaha yang gw lakukan selama di SMK bener bener membawa hasil."
+                "Tiga tahun ke depan akan menjadi perjalanan yang cukup panjang buat gw. Gw pengen berkembang, coba lebih banyak hal lagi, memperbaiki kekurangan gw dan membuktikan bahwa semua usaha yang gw lakukan selama di SMK bener bener membawa hasil."
             ]
         },
 
@@ -71,7 +71,7 @@ const finalNote = {
             paragraphs: [
                 "Sebelum semuanya ditutup ada satu hal yang juga ingin gw sampaikan dengan sungguh sungguh. Maaf.",
 
-                "Gw minta maaf atas sikap dan tindakan gw yang mungkin pernah membuat lu merasa tidak nyaman, terganggu, atau kurang dihargai. Gw sadar ada beberapa hal yang seharusnya lebih gw perhatikan terutama mengenai batasan dan privasi lu.",
+                "Gw minta maaf atas sikap dan tindakan gw yang mungkin pernah buat lu merasa gak nyaman, terganggu atau kurang dihargai. Gw sadar ada beberapa hal yang seharusnya lebih gw perhatikan terutama mengenai batasan dan privasi lu.",
 
                 "Termasuk ketika gw melihat sesuatu dari secc ig atau story yang seharusnya jadi ruang pribadi lu tanpa terlebih dahulu minta izin. Gw seharusnya lebih memahami bahwa sesuatu yang bisa dilihat bukan berarti otomatis jadi sesuatu yang boleh gw akses atau bahas sesuka hati.",
 
@@ -83,13 +83,13 @@ const finalNote = {
         {
             heading: "04 — AN APOLOGY FROM ME (2/3)",
             paragraphs: [
-                "Gw juga minta maaf kalau pernah terlalu banyak bertanya, terlalu jauh mencampuri urusan pribadi, terlalu memikirkan sesuatu sampai buat suasana jadi nggak nyaman, atau memberikan perhatian dengan cara yang ternyata gak sesuai dengan apa yang lu inginkan.",
+                "Gw juga minta maaf kalau pernah terlalu banyak bertanya, terlalu jauh nyampuri urusan pribadi lu, terlalu memikirkan sesuatu sampe buat suasana jadi nggak nyaman atau memberikan perhatian dengan cara yang ternyata gak sesuai dengan apa yang lu inginkan.",
 
-                "Maaf kalau ada perkataan, candaan, respons, atau tindakan gw yang kurang tepat ke lu. Termasuk ketika gw kurang memahami situasi, salah baca keadaan, atau gak memberikan ruang yang seharusnya lu dapatkan.",
+                "Maaf kalau ada perkataan, candaan, respons atau tindakan gw yang kurang tepat ke lu. Termasuk ketika gw kurang memahami situasi, salah baca keadaan atau gak memberikan ruang yang seharusnya lu dapatkan.",
 
                 "Gw nggak ingin menggunakan niat baik sebagai alasan untuk membenarkan tindakan yang ternyata buat orang lain merasa kurang nyaman.",
 
-                "I should have been more thoughtful, more respectful, and more aware of your boundaries."
+                "I should have been more thoughtful, more respectful and more aware of your boundaries."
             ]
         },
 
@@ -99,7 +99,7 @@ const finalNote = {
             paragraphs: [
                 "Gw juga paham bahwa tiap orang punya hak untuk menentukan apa yang ingin dibagikan kepada siapa mereka ingin bercerita dan sejauh mana orang lain boleh terlibat dalam kehidupan pribadinya.",
 
-                "Maaf untuk hal-hal yang mungkin belum sempat gw sadari atau belum pernah lu sampaikan secara langsung. Gw nggak menulis ini supaya lu merasa harus membalas, memaafkan, atau menjelaskan apa pun. Gw cuma pengen bertanggung jawab atas bagian yang emang jadi kesalahan gw.",
+                "Maaf buat hal-hal yang maybe.. belum sempet gw sadari atau belum pernah lu sampaikan secara langsung. Gw nggak menulis ini supaya lu merasa harus membalas, memaafkan atau menjelaskan apa pun. Gw cuma pengen bertanggung jawab atas bagian yang emang jadi kesalahan gw.",
 
                 "Thank you for your patience and I'm genuinely sorry for the times I made things uncomfortable."
             ]
@@ -111,11 +111,11 @@ const finalNote = {
             paragraphs: [
                 "And finally, thank you Desvita.",
 
-                "Thank You for udah pernah hadir dalam perjalanan gw. Terima kasih untuk tiap cerita, tawa, waktu, perhatian, nasihat, dan hal-hal kecil yang mungkin nggak pernah lu sadari ternyata berarti buat gw.",
+                "Thank You for udah pernah hadir dalam perjalanan gw. Terima kasih untuk tiap cerita, tawa, waktu, perhatian, nasihat dan hal-hal kecil yang mungkin nggak pernah lu sadari ternyata berarti buat gw.",
 
                 "Thank You udah pernah mempercayai gw untuk mendengar beberapa bagian dari kehidupan lu. Gw menghargai itu lebih dari yang mungkin pernah gw sampaikan.",
 
-                "Gw harap lu tetep bisa menikmati kehidupan dengan cara lu sendiri. Jangan kehilangan rasa ingin tahu, jangan takut coba hal baru, dan jangan terlalu keras terhadap diri sendiri ketika sesuatu nggak berjalan sesuai rencana."
+                "Gw harap lu tetep bisa nikmatin kehidupan dengan cara lu sendiri. Jangan kehilangan rasa ingin tahu lu, jangan takut coba hal baru yaa dan jangan terlalu keras terhadap diri sendiri ketika sesuatu nggak berjalan sesuai rencana."
             ]
         },
 
@@ -139,7 +139,7 @@ const finalNote = {
             paragraphs: [
                  "Gw nggak tahu gimana kehidupan akan membawa kita masing-masing setelah ini. Tapi gw berharap ke mana pun langkah lu berjalan, semoga selalu ada kebaikan yang menyertai.",
                  
-                "Teruslah bertumbuh ya Vit. Tetap jadi seseorang yang punya banyak cerita, banyak rasa ingin tahu, dan keberanian untuk menjalani hal-hal baru.",
+                "Teruslah bertumbuh ya Vit. Tetap jadi seseorang yang punya banyak cerita, banyak rasa ingin tahu dan keberanian untuk jalani hal-hal baru.",
                 "Once again, happy birthday! I wish you nothing but good things ahead.",
 
                 "Thank you for being part of my story.",
