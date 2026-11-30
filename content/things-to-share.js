@@ -104,7 +104,7 @@ const thingsToShare = {
             filename: "things-to-share-13.png",
             date: "2026-11-21",
             location: "Stasiun Kampung Bandan",
-            caption: "Gw gaktw namanya apa mungkin Resorts di Jl. London Raya"
+            caption: "Mediterania Building di Jl. London Raya"
         },
         {
             id: 14,
@@ -154,6 +154,76 @@ const thingsToShare = {
             date: "2026-11-22",
             location: "Kamar abang",
             caption: "Lagi Manjaa"
+        },
+        {
+            id: 21,
+            filename: "things-to-share-21.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Plang Sekolah SMP Kita"
+        },
+        {
+            id: 22,
+            filename: "things-to-share-22.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Beautiful Cloud✨✨✨✨"
+        },
+        {
+            id: 23,
+            filename: "things-to-share-23.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Schoolyard-1"
+        },
+        {
+            id: 24,
+            filename: "things-to-share-24.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Schoolyard-2"
+        },
+        {
+            id: 25,
+            filename: "things-to-share-25.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "The schoolyard, this is the place where we were before we parted ways"
+        },
+        {
+            id: 26,
+            filename: "things-to-share-26.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "East corridor leading to the prayer room"
+        },
+        {
+            id: 27,
+            filename: "things-to-share-27.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Our classroom"
+        },
+        {
+            id: 28,
+            filename: "things-to-share-28.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Wwkkwwk this is the spot where we used to sit back in the day"
+        },
+        {
+            id: 29,
+            filename: "things-to-share-29.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Teacher's room"
+        },
+        {
+            id: 30,
+            filename: "things-to-share-30.png",
+            date: "2026-11-30",
+            location: "SMP PGRI 1 DEPOK",
+            caption: "Pram Smansa(jadi anak pdd di pgri juga kayak virli)"
         }
     ]
 };

@@ -13,7 +13,7 @@ const finalNote = {
 
                 "Dan sekarang? waktunya udah sampai.",
 
-                "Gw berusaha nepati perkataan gw itu karena buat gw sebuah janji tetap punya meaning meskipun keadaan dan hubungan di antara dua orang bisa berubah. Bukan berarti semuanya harus kembali seperti dahulu ya gw cuma pengen menyelesaikan sesuatu yang pernah gw ucapkan dengan cara yang okay.",
+                "Gw berusaha nepati perkataan gw itu karena buat gw sebuah janji tetap have meaning meskipun keadaan dan hubungan di antara dua orang bisa berubah. Bukan berarti semuanya harus kembali seperti dahulu ya gw cuma pengen menyelesaikan sesuatu yang pernah gw ucapkan dengan cara yang okay.",
 
                 "Thank you for being part of that chapter."
             ]
@@ -23,11 +23,11 @@ const finalNote = {
         {
             heading: "02 — THE DECISION (1/2)",
             paragraphs: [
-                "Setelah tanggal tersebut gw milih buat berhenti komunikasi dan ngambil jarak sepenuhnya yaa.",
+                "Setelah tanggal tersebut gw milih buat sedikit mengurangi intensitas ngobrol and mulai ngambil jarak.",
 
-                "Keputusan ini bukan karena gw membenci lu / menyalahkan lu / pengen buat lu merasa bersalah. Gw cuma merasa udah waktunya buat balik mengarahkan perhatian gw kepada kehidupan dan perjalanan gw sendiri.",
+                "Bukan karena gw membenci lu/menyalahkan lu/pengen buat lu merasa bersalah. Bukan! Gw cuma merasa sekarang waktunya buat balik ngarahin perhatian gw secara total ke kehidupan dan perjalanan gw sendiri.",
 
-                "Gw juga berharap keputusan ini bisa dihormati. So, nggak perlu menghubungi gw melalui teman atau orang lain untuk menyampaikan pesan ya."
+                "Gw juga ingin menghargai kehidupan pribadi lu. Apalagi kalau sekarang lu emang currently in a relationship with He ya, gw gak pengen sembarangan mendekat atau ganggu ruang yang seharusnya gw hormati."
             ]
         },
 
@@ -35,9 +35,13 @@ const finalNote = {
         {
             heading: "02 — THE DECISION (2/2)",
             paragraphs: [
-                "Please don't worry about me. Lu nggak perlu merasa bertanggung jawab atas keputusan ini dan nggak perlu cari tahu apakah gw baik-baik aja melalui orang lain.",
+                "Tapi bukan berarti gw pengen nutup semua komunikasi di antara kita. Kalau suatu saat ada hal yang emang perlu disampaikan atau lu pengen berbagi story, ya gw nggak bermaksud membuat pintu komunikasi itu tertutup sepenuhnya yaaa.",
 
-                "Gw percaya lu punya kehidupan, orang-orang dan lingkungan yang bisa mendukung lu. Jalani semuanya dengan baik yaaaa ✨✨✨✨🤗."
+                "Hanya aja buat sekarang gw pengen beri ruang lebih banyak dulu baik buat lu maupun buat diri gw sendiri.",
+
+                "Soooo, Please don't worry about me yaa. Lu nggak perlu merasa bertanggung jawab atas keputusan ini viit. Gw percaya lu punya kehidupan, orang-orang dan lingkungan yang bisa mendukung lu. Jalani semuanya dengan baik yaaaa ✨✨✨✨🤗.",
+
+                "Begitu juga dengan gw kokkk✨✨✨😇😇😇😇"
             ]
         },
 
@@ -99,7 +103,7 @@ const finalNote = {
             paragraphs: [
                 "Gw juga paham bahwa tiap orang punya hak untuk menentukan apa yang ingin dibagikan kepada siapa mereka ingin bercerita dan sejauh mana orang lain boleh terlibat dalam kehidupan pribadinya.",
 
-                "Maaf buat hal-hal yang maybe.. belum sempet gw sadari atau belum pernah lu sampaikan secara langsung. Gw nggak menulis ini supaya lu merasa harus membalas, memaafkan atau menjelaskan apa pun. Gw cuma pengen bertanggung jawab atas bagian yang emang jadi kesalahan gw.",
+                "Maaf buat hal-hal yang maybe... belum sempet gw sadari atau belum pernah lu sampaikan secara langsung. Gw nggak menulis ini supaya lu merasa harus membalas, memaafkan atau menjelaskan apa pun. Gw cuma pengen bertanggung jawab atas bagian yang emang jadi kesalahan gw.",
 
                 "Thank you for your patience and I'm genuinely sorry for the times I made things uncomfortable."
             ]
@@ -125,8 +129,8 @@ const finalNote = {
             paragraphs: [
                 "Semoga pendidikan lu lancar, cita-cita lu tercapai, hubungan lu dengan orang-orang terdekat selalu dipenuhi pengertian dan semoga lu selalu menemukan alasan untuk bahagia.",
                 
-                "Tentang boneka dan gantungan kunci yang pernah pengen gw kasih sih mungkin emang belum sempat sampe ke tangan lu. Anggap aja itu salah satu bagian kecil dari cerita yang akhirnya punya jalannya sendiri.",
-                "And please, remember this.",
+                "Tentang boneka dan gantungan kunci yang pernah pengen gw kasih sih mungkin emang belum sempat sampe ke tangan lu. Anggap aja itu salah satu bagian kecil dari cerita yang akhirnya punya jalannya sendiri atau kalau lu mau ngambil nanti gw samperin kesana abis ujian.",
+                "And please, remember this ya. Remember this.",
 
                 "You don't have to remember everything about this journey. Just know that there was someone who genuinely appreciated having you as part of it.",
                
@@ -137,7 +141,7 @@ const finalNote = {
         {
             heading: "05 — THE LAST WORDS (3/3)",
             paragraphs: [
-                 "Gw nggak tahu gimana kehidupan akan membawa kita masing-masing setelah ini. Tapi gw berharap ke mana pun langkah lu berjalan, semoga selalu ada kebaikan yang menyertai.",
+                 "Gw nggak tahu gimana kehidupan akan membawa kita masing-masing setelah ini. Tapi gw berharap ke mana pun langkah lu berjalan semoga selalu adaa kebaikan yang menyertai.",
                  
                 "Teruslah bertumbuh ya Vit. Tetap jadi seseorang yang punya banyak cerita, banyak rasa ingin tahu dan keberanian untuk jalani hal-hal baru.",
                 "Once again, happy birthday! I wish you nothing but good things ahead.",
