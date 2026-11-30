@@ -39,9 +39,7 @@ const finalNote = {
 
                 "Hanya aja buat sekarang gw pengen beri ruang lebih banyak dulu baik buat lu maupun buat diri gw sendiri.",
 
-                "Soooo, Please don't worry about me yaa. Lu nggak perlu merasa bertanggung jawab atas keputusan ini viit. Gw percaya lu punya kehidupan, orang-orang dan lingkungan yang bisa mendukung lu. Jalani semuanya dengan baik yaaaa ✨✨✨✨🤗.",
-
-                "Begitu juga dengan gw kokkk✨✨✨😇😇😇😇"
+                "Soooo, Please don't worry about me yaa. Lu nggak perlu merasa bertanggung jawab atas keputusan ini viit. Gw percaya lu punya kehidupan, orang-orang dan lingkungan yang bisa mendukung lu. Jalani semuanya dengan baik yaaaa ✨✨✨✨🤗🤗🤗",
             ]
         },
 
