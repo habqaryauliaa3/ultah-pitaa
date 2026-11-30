@@ -129,7 +129,7 @@ const finalNote = {
             paragraphs: [
                 "Semoga pendidikan lu lancar, cita-cita lu tercapai, hubungan lu dengan orang-orang terdekat selalu dipenuhi pengertian dan semoga lu selalu menemukan alasan untuk bahagia.",
                 
-                "Tentang boneka dan gantungan kunci yang pernah pengen gw kasih sih mungkin emang belum sempat sampe ke tangan lu. Anggap aja itu salah satu bagian kecil dari cerita yang akhirnya punya jalannya sendiri atau kalau lu mau ngambil nanti gw samperin kesana abis ujian.",
+                "Tentang boneka dan gantungan kunci yang pernah pengen gw kasih sih mungkin emang belum sempat sampe ke tangan lu. Anggap aja itu salah satu bagian kecil dari cerita yang akhirnya punya jalannya sendiri atau kalau lu mau ya, \"mau\", ngambilnya nanti aja gw yang samperin kesana abis ujian ya.",
                 "And please, remember this ya. Remember this.",
 
                 "You don't have to remember everything about this journey. Just know that there was someone who genuinely appreciated having you as part of it.",
